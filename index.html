@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./index.css">
+    <title>Document</title>
+</head>
+<body>
+    
+    <button onclick="previous()">PREV</button>
+    <div class="container-fluid" id="corsalHolder">
+
+    </div>
+    <button onclick="next()">NEXT</button>
+    <script>
+        let display = document.getElementById('corsalHolder')
+        let imgHolder = ['https://picsum.dev/image/1276/view',
+         'https://picsum.dev/image/896/view', 
+         'https://picsum.dev/image/352/view', 
+         'https://picsum.dev/image/1181/view',
+         'https://picsum.dev/image/340/view']
+
+        let currentIndex = 0;
+        function showImg(index) {
+            display.innerHTML =`<img src="${imgHolder[index]}" width = "350">`}
+            
+            
+            function next() {
+                
+                currentIndex++
+                // if (display.innerHTML === imgHolder[imgHolder.length-1]) {// }
+                console.log(currentIndex);
+                
+                    if (currentIndex >= imgHolder.length) {
+                        currentIndex = 0    
+
+                        showImg(currentIndex)
+                    }
+                    showImg(currentIndex)
+            }
+            function previous() {
+                currentIndex--
+                if (currentIndex < 0) {
+                currentIndex = imgHolder.length - 1
+                }
+                showImg(currentIndex);
+            }
+            showImg(currentIndex)
+
+            // display.innerHTML = imgHolder[0]
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+a method is a functiom inside an object eg .random is a method of math object
+
+JSON = javascript object notation
+
+
+
+
+        function rightAngle(param) {
+            let star = ""
+            for (let index = 0; index < param; index++) {
+                star += "*"
+                console.log(star);
+
+
+            }
+        }
+        rightAngle(4)

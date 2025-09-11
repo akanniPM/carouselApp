@@ -25,11 +25,12 @@
         function showImg(index) {
             display.innerHTML =`<img src="${imgHolder[index]}" width = "350">`}
             
+           
             
             function next() {
                 
                 currentIndex++
-                // if (display.innerHTML === imgHolder[imgHolder.length-1]) {// }
+                // if (display.innerHTML === imgHolder[imgHolder.length-1]) { }
                 console.log(currentIndex);
                 
                     if (currentIndex >= imgHolder.length) {
@@ -49,6 +50,7 @@
             showImg(currentIndex)
 
             // display.innerHTML = imgHolder[0]
+            localStorage.setItem( 'name', )
         
     </script>
 </body>

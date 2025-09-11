@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="">
+
+    <style>
+        body {
+            background: linear-gradient(to right, rgb(45, 233, 8), rgb(61, 92, 104));
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+
+        }
+
+        #card-container {
+            background-color: white;
+            width: 40%;
+            margin-left: auto;
+            margin-right: auto;
+            border: 2px solid rgb(176, 174, 174);
+            height: fit-content;
+
+        }
+
+        #logo-img {
+            height: 40px;
+            width: 40px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 10px 0px;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+
+        }
+
+        /* #img-container{
+        border: 2px solid rgb(120, 118, 118);
+        width: auto;
+       } */
+        p {
+            text-align: center;
+        }
+
+        #student {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+            padding: 5px;
+            background-color: blue;
+            text-align: center;
+            width: fit-content;
+            color: whitesmoke;
+        }
+
+        #infoholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 0px;
+
+        }
+
+        #footer {
+            /* position: fixed; */
+            /* bottom: 0px; */
+            background-color: blue;
+            color: whitesmoke;
+            text-align: center;
+        }
+
+        #cardHolder {
+            height: 80px;
+            width: 80px;
+            margin-left: auto;
+            margin-right: auto;
+            /* padding: 10px 0px; */
+            margin-top: 10px;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+            border: 1px solid rgb(165, 163, 163);
+            overflow: hidden;
+        }
+
+        .imgDisplay {
+            object-fit: cover;
+            /* object-position: center; */
+            width: 100%;
+            height: 100%;
+
+        }
+    </style>
+</head>
+
+<body>
+    <!-- <div>thid id the g</div> -->
+    <button onclick="prev()">prev</button>
+
+    <div id="card-container">
+        <div id="img-container">
+            <img id="logo-img" src="./img/btc-logo.jpg" alt="logo">
+        </div>
+
+        <p>SQI COLLEGE OF ICT IBADAN</p>
+
+
+
+
+        <div id="student">STUDENT</div>
+
+        <div id="cardHolder"></div>
+
+        <div id="name"></div>
+        <div id="course"></div>
+        <div id="infoholder">
+            <div>student ID | </div>
+            <div id="studentNum">&nbsp; </div>
+        </div>
+        <div id="footer">edu.sqi.ng</div>
+
+        <!-- <img src="./img/artistic-9176859_1280.jpg" alt="" srcset=""> -->
+
+    </div>
+
+    <button onclick="next()">next</button>
+
+    <script>
+        let imgDisplay = document.getElementById('cardHolder')
+        let name = document.getElementById('name')
+        let course = document.getElementById('course')
+        let studentNum = document.getElementById('studentNum')
+
+        let info = [
+            {
+                name: 'Adejumo Taiwo',
+                course: 'full stack web development',
+                img: "./img/artistic-9176859_1280.jpg",
+                studentNum: 13553
+
+            },
+            {
+                name: 'loki',
+                course: 'profuct designer',
+                img: "./img/kid-4363118_1280.jpg",
+                studentNum: 14553
+
+            },
+            {
+                name: 'silas',
+                course: 'blockchain developer',
+                img: "./img/romance-4571875_1280.jpg",
+                studentNum: 21553
+
+            },
+            {
+                name: 'Taiwo',
+                course: ' financial analyst',
+                img: "./img/woman-1274360_1280.jpg",
+                studentNum: 14353
+
+            },
+            {
+                name: ' ibrahim',
+                course: 'product marketer',
+                img: "./img/woman-1844727_1280.jpg",
+                studentNum: 18753,
+
+            },
+            {
+                name: 'Elijah',
+                course: 'data analyst',
+                img: "./img/woman-2564660_1280.jpg",
+                studentNum: 24553
+
+            },
+            {
+                name: 'Adejumo kenny',
+                course: 'graphics designer',
+                img: "./img/artistic-9176859_1280.jpg",
+                studentNum: 14353
+
+            },
+            {
+                name: 'saheed',
+                course: 'community manager',
+                img: "./img/woman-6067822_1280.jpg",
+                studentNum: 15453
+
+            }
+        ]
+        let origin = 0
+        showInfo(origin)
+        function showInfo() {
+            name.innerHTML = info[origin].name
+            course.innerHTML = info[origin].course
+            studentNum.innerText = info[origin].studentNum
+            imgDisplay.innerHTML = `<img class="imgDisplay" src="${info[origin].img}" >`
+        }
+
+        function prev() {
+            origin--
+            if (origin <= 0) {
+                origin = info.length - 1
+                showInfo(origin)
+
+            } else {
+                showInfo(origin)
+            }
+
+        }
+
+        function next() {
+            origin++
+            if (origin >= info.length) {
+                origin = 0
+                showInfo(origin)
+
+            } else {
+                showInfo(origin)
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>
+<!-- overflow: hidden 
+ ojectfit: cover
+-->
